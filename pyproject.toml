@@ -3,21 +3,22 @@ requires = ["setuptools>=69", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-# name = "covShrinkage"
+name = "adv-of-code"
 version = "0.1.0"
-description = "..."
+description = "Advent of Code solutions"
 readme = "README.md"
 requires-python = ">=3.12"
 license = { text = "MIT" }
-dependencies = []
+dependencies = [
+    "ruff>=0.17.6",
+    "ty>=0.0.115",
+]
 
-# Tell setuptools where your src-based package is
+[dependency-groups]
+dev = ["ty>=0.0.32"]
+
 [tool.setuptools]
-# package-dir = {"" = "src"}
-
-[tool.setuptools.packages.find]
-# where = ["src"]
-# include = ["covShrinkage*"]  # match your package folder name
+py-modules = ["utils"]
 
 [tool.ruff]
 line-length = 100
@@ -29,19 +30,8 @@ lint.fixable = ["ALL"]
 [tool.ruff.format]
 quote-style = "double"
 
-[tool.ruff.lint.isort]
-# known-first-party = ["covShrinkage"]
+[tool.ty.environment]
+python = ".venv"
 
-[tool.mypy]
-# mypy_path = "src"
-python_executable = ".venv/bin/python"
-strict = true
-ignore_missing_imports = true
-disallow_untyped_defs = true
-disallow_any_unimported = true
-no_implicit_optional = true
-warn_unused_ignores = true
-warn_return_any = true
-warn_redundant_casts = true
-warn_unused_configs = true
-check_untyped_defs = true
+[tool.ty.rules]
+all = "error"
