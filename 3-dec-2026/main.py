@@ -1,7 +1,8 @@
+from functools import partial
 from itertools import combinations
 from pathlib import Path
 
-from utils import read_input
+from utils import benchmark_and_write, read_input
 
 type Point = tuple[int, int]
 
@@ -54,5 +55,9 @@ if __name__ == "__main__":
     data = read_input(str(day_dir / "input.txt"))
     data = [list(elem) for elem in data]
 
-    # part1(data)
-    part2(data)
+    benchmark_and_write(
+        functions=(
+            partial(part1, data),
+            partial(part2, data),
+        )
+    )
